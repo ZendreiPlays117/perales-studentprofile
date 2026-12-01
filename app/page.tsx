@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import Landing from "./landing";
 
 type School = { name: string; level: string; years: string };
@@ -9,15 +12,24 @@ type Project = {
   file: string;
 };
 
-type Languages = {
-  language: string;
-  description: string;
+const CONTACT_EMAIL = "zendreiperales@proton.me";
+
+type Certificate = {
+  title: string;
+  issuer: string;
+  completed: string;
+  file: string;
 };
 
 const student = {
   name: "Zendrei Martin Jac A. Perales",
   course: "Bachelor of Science in Information Technology",
   birth: "2007-03-02",
+};
+
+type Languages = {
+  language: string;
+  description: string;
 };
 
 const education: School[] = [
@@ -35,11 +47,6 @@ const education: School[] = [
     level: "Senior High School",
     name: "Davao Chong Hua High School",
     years: "2024–2025",
-  },
-  {
-    level: "College",
-    name: "Holy Cross of Davao College",
-    years: "2025-present",
   },
 ];
 
@@ -64,16 +71,25 @@ const languages: Languages[] = [
     description: "The Holy Trinity of Web Development",
   },
   {
-    language: "Typescript + React",
-    description: "Used in this portfolio",
+    language: "Typescript + React JS",
+    description: "Used in this Portfolio",
   },
   {
     language: "C++",
-    description: "Used in the C++ Quiz",
+    description: "Used in Trivia Quiz C++",
   },
   {
     language: "Java",
-    description: "Used in Trolley Problem Java Edition",
+    description: "Used in The Trolley Problem Java Edition",
+  },
+];
+
+const certificates: Certificate[] = [
+  {
+    title: "JavaScript Essentials 1",
+    issuer: "Cisco Networking Academy",
+    completed: "2026-05-21",
+    file: "/files/certificates/JavaScript_Essentials_1_certificate_zendreimartinjac-perales-hcdc-edu-ph_0e49bc59-bc4b-4a6e-9520-ec63d3ddd210.pdf",
   },
 ];
 
@@ -153,6 +169,103 @@ function LanguageItem({ language, description }: Languages) {
   );
 }
 
+function CertificateItem({ title, issuer, completed, file }: Certificate) {
+  return (
+    <li className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-6">
+      <div className="max-w-prose">
+        <h3 className="text-lg font-semibold">{title}</h3>
+        <p className="mt-1">{issuer}</p>
+        <p className="mt-1 text-sm text-muted">
+          Completed {formatDate(completed)}
+        </p>
+      </div>
+      <a
+        href={file}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center justify-center rounded-lg border border-accent-border bg-accent px-4 py-2.5 font-medium text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+      >
+        View certificate
+      </a>
+    </li>
+  );
+}
+
+function ContactForm() {
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const subject = `Portfolio message from ${name.trim()}`;
+    const body = `${message.trim()}\n\n${name.trim()}`;
+    // Opens the visitor's email app with the message ready to send
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+  }
+
+  const fieldClass =
+    "mt-2 w-full rounded-lg border border-line bg-background px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+  return (
+    <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+      <p>
+        Email me at{" "}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="font-medium underline underline-offset-4"
+        >
+          {CONTACT_EMAIL}
+        </a>{" "}
+        or use the form to start a message.
+      </p>
+      <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5">
+        <div>
+          <label htmlFor="contact-name" className="font-medium">
+            Your name
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            autoComplete="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="contact-message" className="font-medium">
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            rows={5}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            className={fieldClass}
+          />
+        </div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+          <p className="text-sm text-muted">
+            This opens your email app with the message ready to send.
+          </p>
+          <button
+            type="submit"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-accent-border bg-accent px-4 py-2.5 font-medium text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+          >
+            Send message
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <Landing>
@@ -181,12 +294,24 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="languages" title="Coding Languages">
+        <Section id="languages" title="Languages I use">
           <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
             {languages.map((languages) => (
               <LanguageItem key={languages.language} {...languages} />
             ))}
           </ul>
+        </Section>
+
+        <Section id="certificates" title="Certificates (so far)">
+          <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
+            {certificates.map((certificate) => (
+              <CertificateItem key={certificate.file} {...certificate} />
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="contact" title="Contact">
+          <ContactForm />
         </Section>
       </main>
     </Landing>
