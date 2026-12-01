@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import Landing from "./landing";
+import About from "./about";
 
 type School = { name: string; level: string; years: string };
 type Project = {
