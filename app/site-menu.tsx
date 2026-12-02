@@ -1,13 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  applyTheme,
+  defaultTheme,
+  readTheme,
+  subscribeToTheme,
+  syncBrowserColor,
+  themes,
+} from "./themes";
 
 // Add a page to the menu by adding a line here
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About me" },
+  { href: "/files/resume/resume.pdf", label: "My Resume" }
 ];
 
 const bar =
@@ -18,6 +27,12 @@ export default function SiteMenu() {
   const pathname = usePathname();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // The theme lives on <html> (see themes.ts); the server renders the default one
+  const theme = useSyncExternalStore(subscribeToTheme, readTheme, () => defaultTheme);
+  useEffect(() => {
+    syncBrowserColor(theme);
+  }, [theme]);
 
   // While open: close on outside click and on Escape (focus returns to the button)
   useEffect(() => {
@@ -98,6 +113,40 @@ export default function SiteMenu() {
             );
           })}
         </ul>
+
+        {/* Theme switcher. The menu stays open after a choice so themes can be compared */}
+        <div role="group" aria-labelledby="theme-heading" className="mt-2 border-t border-line pt-3">
+          <p id="theme-heading" className="px-4 pb-2 text-sm text-muted">
+            Theme
+          </p>
+          <ul className="flex flex-col gap-1">
+            {themes.map(({ id, label, swatch }) => (
+              <li key={id}>
+                <button
+                  type="button"
+                  aria-pressed={theme === id}
+                  onClick={() => applyTheme(id)}
+                  className={`flex w-full items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-left font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
+                    theme === id
+                      ? "border-accent-border"
+                      : "border-transparent hover:bg-background"
+                  }`}
+                >
+                  <span>{label}</span>
+                  <span aria-hidden className="flex gap-1">
+                    {swatch.map((color) => (
+                      <span
+                        key={color}
+                        className="size-3 rounded-full border border-line"
+                        style={{ background: color }}
+                      />
+                    ))}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
     </div>
   );

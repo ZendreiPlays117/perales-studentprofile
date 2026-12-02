@@ -111,7 +111,7 @@ function AboutItem({
 export default function About() {
   return (
     <section aria-labelledby="about" className="mt-14">
-      <h2 id="about" className="text-2xl font-semibold tracking-tight">
+      <h2 id="about">
         About Me
       </h2>
 

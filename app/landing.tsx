@@ -86,20 +86,20 @@ export default function Landing({ children }: { children: ReactNode }) {
           aria-hidden={leaving}
           // Lets the burger menu know the landing screen is up (see site-menu.tsx)
           data-landing={phase === "landing" ? "active" : undefined}
-          className={`fixed inset-0 z-50 overflow-y-auto bg-background transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+          className={`fixed inset-0 z-50 overflow-y-auto stage transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
             leaving ? "pointer-events-none opacity-0" : "opacity-100"
           }`}
         >
           <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center px-6 py-12 sm:px-12">
-            <h1 className="text-[2.25rem] leading-[0.98] font-bold tracking-tight sm:text-6xl lg:text-8xl">
+            <h1 className="poster-title text-title">
               <span className="block">Zendrei Martin</span>
               <span className="block">Jac A.</span>
               <span className="block">Perales</span>
             </h1>
 
-            <p className="mt-6 text-xl leading-snug sm:text-3xl">
+            <p className="mt-8 font-caption text-lg leading-snug text-caption sm:text-2xl">
               <span className="block">
-                IT <s className="decoration-2">Professional</s>
+                IT <s className="decoration-title decoration-2">Professional</s>
                 <span className="sr-only"> (crossed out)</span> Amateur
               </span>
               <span className="block">

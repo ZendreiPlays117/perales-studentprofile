@@ -112,7 +112,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="mt-14">
-      <h2 id={id} className="text-2xl font-semibold tracking-tight">
+      <h2 id={id}>
         {title}
       </h2>
       <div className="mt-6">{children}</div>
@@ -126,9 +126,9 @@ function SchoolItem({ name, level, years }: School) {
       {/* Line and dot share one 12px-wide rail, so both are centered on the same axis */}
       <span aria-hidden className="absolute inset-y-0 left-0 w-3">
         <span className="absolute top-0 bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-line group-first:top-3.5 group-last:bottom-auto group-last:h-3.5" />
-        <span className="absolute top-2 left-1/2 size-3 -translate-x-1/2 rounded-full bg-accent" />
+        <span className="absolute top-2 left-1/2 size-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_10px_2px_var(--dot-glow)]" />
       </span>
-      <p className="leading-7 text-muted tabular-nums">{years}</p>
+      <p className="font-caption leading-7 text-caption tabular-nums">{years}</p>
       <div>
         <h3 className="text-lg font-semibold">{name}</h3>
         <p className="text-muted">{level}</p>
@@ -272,11 +272,11 @@ export default function Home() {
     <Landing>
       <main className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 sm:py-20">
         <header className="border-b border-line pb-10">
-          <h1 className="max-w-2xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">
+          <h1 className="name-title max-w-2xl text-balance text-title">
             {student.name}
           </h1>
           <p className="mt-6 text-lg">{student.course}</p>
-          <p className="mt-1 text-muted">Born {formatDate(student.birth)}</p>
+          <p className="mt-2 font-caption text-caption">Born {formatDate(student.birth)}</p>
         </header>
 
         <Section id="education" title="Education">

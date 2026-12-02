@@ -1,30 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light dark;
-  --background: #f6f7f9;
-  --foreground: #14171f;
-  --surface: #ffffff;
-  --muted: #5b6475;
-  --line: #d9dde5;
-  --accent: #6674ff;
-  --accent-hover: #5262f0;
-  --accent-border: #3b4bd9;
-  --accent-foreground: #0b0d1a;
+/* ---------------------------------------------------------------------------
+   THEMES
+   Every theme sets the same variables and the whole site reads from them. The
+   active theme is the data-theme attribute on <html>: the switcher in
+   site-menu.tsx sets it, localStorage remembers it, and a small script in
+   layout.tsx applies it before the first paint.
+
+   To add a theme: copy a block below, add its fonts in layout.tsx, and add one
+   entry in themes.ts.
+   --------------------------------------------------------------------------- */
+
+/* Zeztz (default): a black stage lit in crimson, with jade captions */
+:root,
+:root[data-theme="zeztz"] {
+  color-scheme: dark;
+  --background: #0b0708;
+  --foreground: #f4ece9;
+  --surface: #160d0f;
+  --muted: #b5a5a3;
+  --line: #3b1a1d;
+  --accent: #c0212a;
+  --accent-hover: #d32a32;
+  --accent-border: #f0575d;
+  --accent-foreground: #fff6f4;
+  --title: #e5343b; /* big name on the landing screen and profile */
+  --caption: #46c796; /* small typewriter lines: tagline, dates */
+  --dot-glow: rgb(229 52 59 / 0.55);
+
+  --theme-display: var(--font-anton), Impact, "Arial Narrow Bold", sans-serif;
+  --theme-body: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --theme-caption: var(--font-courier-prime), "Courier New", ui-monospace, monospace;
+
+  --heading-tracking: 0.025em;
+  --title-leading: 0.92;
+  --title-size: clamp(2.75rem, 12vw, 8.5rem); /* landing name */
+  --name-size: clamp(3rem, 10vw, 4.5rem); /* profile name */
+  --h2-size: 1.875rem;
+  /* The last line of the landing name sinks into the dark, like the poster title */
+  --title-mask: linear-gradient(to bottom, #000 68%, rgb(0 0 0 / 0.45));
+
+  --grain-opacity: 0.09;
+  --page-glow: radial-gradient(48rem 30rem at 92% -6%, rgb(192 33 42 / 0.2), transparent 70%);
+  --stage:
+    radial-gradient(60% 55% at 82% 28%, rgb(192 33 42 / 0.38), transparent 72%),
+    radial-gradient(34% 40% at 96% 78%, rgb(70 199 150 / 0.14), transparent 70%),
+    var(--background);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0d0f14;
-    --foreground: #eceef3;
-    --surface: #151922;
-    --muted: #9aa3b5;
-    --line: #272d3a;
-    --accent: #7d8bff;
-    --accent-hover: #96a2ff;
-    --accent-border: #a2acff;
-    --accent-foreground: #0b0d1a;
-  }
+/* Nox: a bright white suit with cobalt blue, copper orange and a yellow diagonal */
+:root[data-theme="nox"] {
+  color-scheme: light;
+  --background: #f5f7fb;
+  --foreground: #0b1128;
+  --surface: #ffffff;
+  --muted: #4a5470;
+  --line: #d4daea;
+  --accent: #1f4fd8;
+  --accent-hover: #1a42b8;
+  --accent-border: #0f2f94;
+  --accent-foreground: #ffffff;
+  --title: #1636a8;
+  --caption: #a63207;
+  --dot-glow: rgb(0 0 0 / 0);
+
+  --theme-display: var(--font-michroma), "Arial Black", sans-serif;
+  --theme-body: var(--font-exo-2), ui-sans-serif, system-ui, sans-serif;
+  --theme-caption: var(--font-exo-2), ui-sans-serif, system-ui, sans-serif;
+
+  --heading-tracking: 0.02em;
+  --title-leading: 1.05;
+  /* Michroma is about twice as wide as Anton, so everything is sized smaller */
+  --title-size: clamp(2.75rem, 9vw, 6.5rem);
+  --name-size: clamp(2rem, 6.5vw, 3.5rem);
+  --h2-size: clamp(1.125rem, 4.2vw, 1.5rem);
+  --title-mask: none;
+
+  --grain-opacity: 0;
+  --page-glow: radial-gradient(46rem 28rem at 92% -8%, rgb(31 79 216 / 0.12), transparent 70%);
+  /* The yellow diagonal from the poster, over faint blue streaks and corner glows */
+  --stage:
+    linear-gradient(135deg, transparent 0 57%, rgb(247 208 20 / 0.55) 57% 63%, transparent 63%),
+    repeating-linear-gradient(120deg, transparent 0 18px, rgb(31 79 216 / 0.07) 18px 20px),
+    radial-gradient(55% 60% at 94% 12%, rgb(31 79 216 / 0.2), transparent 72%),
+    radial-gradient(40% 45% at 4% 6%, rgb(180 56 10 / 0.14), transparent 72%),
+    var(--background);
 }
 
 @theme inline {
@@ -37,8 +97,34 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-border: var(--accent-border);
   --color-accent-foreground: var(--accent-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-title: var(--title);
+  --color-caption: var(--caption);
+  --font-sans: var(--theme-body);
+  --font-display: var(--theme-display);
+  --font-caption: var(--theme-caption);
+}
+
+/* Headings use each theme's display face. Display faces here have a single
+   weight, so font-synthesis stops the browser faking a bold */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--theme-display);
+    font-weight: 400;
+    font-synthesis: none;
+    text-transform: uppercase;
+    letter-spacing: var(--heading-tracking);
+  }
+
+  h2 {
+    font-size: var(--h2-size);
+    line-height: 1.15;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 /* Keeps the page width the same whether or not a scrollbar is showing, so
@@ -48,10 +134,40 @@ html {
 }
 
 body {
-  background: var(--background);
+  background: var(--page-glow) no-repeat, var(--background);
   color: var(--foreground);
-  /* Uses the Geist font loaded in layout.tsx instead of Arial */
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--theme-body);
+}
+
+/* Film grain over the whole site, including the landing screen (z-50).
+   Themes that don't want it set --grain-opacity to 0 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Landing backdrop, defined per theme as --stage */
+.stage {
+  background: var(--stage);
+}
+
+/* Big name on the landing screen */
+.poster-title {
+  font-size: var(--title-size);
+  line-height: var(--title-leading);
+  -webkit-mask-image: var(--title-mask);
+  mask-image: var(--title-mask);
+}
+
+/* Name at the top of the profile */
+.name-title {
+  font-size: var(--name-size);
+  line-height: var(--title-leading);
 }
 
 /* Profile content moves up into place while the landing screen fades out */
