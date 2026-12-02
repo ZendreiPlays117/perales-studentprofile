@@ -84,6 +84,8 @@ export default function Landing({ children }: { children: ReactNode }) {
         <section
           aria-label="Welcome"
           aria-hidden={leaving}
+          // Lets the burger menu know the landing screen is up (see site-menu.tsx)
+          data-landing={phase === "landing" ? "active" : undefined}
           className={`fixed inset-0 z-50 overflow-y-auto bg-background transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
             leaving ? "pointer-events-none opacity-0" : "opacity-100"
           }`}

@@ -1,18 +1,23 @@
-"use client";
+import Image from "next/image";
 
-import { useState } from "react";
-
-type About = {
-  name: String;
-  birth: String;
-  strand: String;
-  place_of_birth: String;
-  place_of_residence: String;
-  hobbies: String;
-  interests: String;
+type AboutInfo = {
+  name: string;
+  birth: string;
+  strand: string;
+  place_of_birth: string;
+  place_of_residence: string;
+  hobbies: string;
+  interests: string;
 };
 
-const about: About[] = [
+// Leave `src` out to show a placeholder. To use a real photo, put the file in
+// /public/images and set src, e.g. src: "/images/portrait.jpg"
+type Photo = {
+  src?: string;
+  alt: string;
+};
+
+const about: AboutInfo[] = [
   {
     name: "Zendrei Martin Jac A. Perales",
     birth: "March 2, 2007",
@@ -24,6 +29,54 @@ const about: About[] = [
   },
 ];
 
+const portrait: Photo = { src: "/files/images/Perales, Zendrei Martin Jac A-2530.jpg", alt: "Me" };
+
+const gallery: Photo[] = [
+  { src: "/files/images/Perales, Zendrei Martin Jac A-2793.jpg", alt: "Photo 1" },
+  { src: "/files/images/903069945_1633640078142109_5291421950662292503_n.jpg", alt: "Photo 2" },
+  { src: "/files/images/897575222_1631993231640127_6427632146434505544_n.jpg", alt: "Photo 3" },
+  { src: "/files/images/902438833_1633501148156002_6332848487227483995_n.jpg", alt: "Photo 4" },
+];
+
+function PhotoFrame({
+  src,
+  alt,
+  sizes,
+  className = "",
+}: Photo & { sizes: string; className?: string }) {
+  return (
+    <div
+      className={`relative overflow-hidden rounded-xl border border-line bg-surface ${className}`}
+    >
+      {src ? (
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+      ) : (
+        <div
+          role="img"
+          aria-label={`${alt} (placeholder)`}
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted"
+        >
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-8"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <circle cx="9" cy="10" r="1.75" />
+            <path d="m21 16-5-5-9 9" />
+          </svg>
+          <span className="text-sm">{alt}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function AboutItem({
   name,
   birth,
@@ -32,28 +85,62 @@ function AboutItem({
   place_of_residence,
   hobbies,
   interests,
-}: About) {
+}: AboutInfo) {
+  const details = [
+    { label: "Name", value: name },
+    { label: "Date of Birth", value: birth },
+    { label: "Strand", value: strand },
+    { label: "Birthplace", value: place_of_birth },
+    { label: "Residence", value: place_of_residence },
+    { label: "Hobbies", value: hobbies },
+    { label: "Interests", value: interests },
+  ];
+
   return (
-    <>
-      <h1>About Me</h1>
-      <div>
-        <h3 className="text-lg font-semibold">Name: </h3>
-        <p>{name}</p>
-        <h3 className="text-lg font-semibold">Date of Birth: </h3>
-        <p>{birth}</p>
-        <h3 className="text-lg font-semibold">Strand: </h3>
-        <p>{strand}</p>
-        <h3 className="text-lg font-semibold">Birthplace: </h3>
-        <p>{place_of_birth}</p>
-        <h3 className="text-lg font-semibold">Residence: </h3>
-        <p>{place_of_residence}</p>
-        <h3 className="text-lg font-semibold">Hobbies: </h3>
-        <p>{hobbies}</p>
-        <h3 className="text-lg font-semibold">Interests: </h3>
-        <p>{interests}</p>
-      </div>
-    </>
+    <dl className="flex flex-col gap-5">
+      {details.map(({ label, value }) => (
+        <div key={label}>
+          <dt className="text-lg font-semibold">{label}</dt>
+          <dd className="mt-1">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
-export default function Home() {}
+export default function About() {
+  return (
+    <section aria-labelledby="about" className="mt-14">
+      <h2 id="about" className="text-2xl font-semibold tracking-tight">
+        About Me
+      </h2>
+
+      {/* Photo on the left, details on the right; stacks on small screens */}
+      <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start md:gap-10">
+        <PhotoFrame
+          {...portrait}
+          sizes="(min-width: 768px) 20rem, 20rem"
+          className="mx-auto aspect-4/5 w-full max-w-xs md:max-w-none"
+        />
+        <div>
+          {about.map((item) => (
+            <AboutItem key={item.name} {...item} />
+          ))}
+        </div>
+      </div>
+
+      {/* Four more photos along the bottom */}
+      <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {gallery.map((photo) => (
+          <li key={photo.alt}>
+            <PhotoFrame
+              {...photo}
+              sizes="(min-width: 640px) 12rem, 50vw"
+              className="aspect-square"
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
