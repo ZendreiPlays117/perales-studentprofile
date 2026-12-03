@@ -16,7 +16,7 @@ import {
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About me" },
-  { href: "/files/resume/resume.pdf", label: "My Resume" }
+  { href: "/files/resume/Resume.pdf", label: "My Resume" },
 ];
 
 const bar =
