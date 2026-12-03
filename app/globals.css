@@ -41,6 +41,14 @@
   --title-mask: linear-gradient(to bottom, #000 68%, rgb(0 0 0 / 0.45));
 
   --grain-opacity: 0.09;
+
+  /* Effects: how the name arrives and reacts, and how the profile slides in */
+  --name-enter: enter-flicker 800ms steps(1, end);
+  --name-hover-anim: glitch-hover 360ms steps(1, end);
+  --name-hover-shadow: none;
+  --reveal-from: translateY(8rem);
+  --enter-name: enter-flicker; /* headings on the pages arrive like the landing name */
+  --section-from: translateY(2rem);
   --page-glow: radial-gradient(48rem 30rem at 92% -6%, rgb(192 33 42 / 0.2), transparent 70%);
   --stage:
     radial-gradient(60% 55% at 82% 28%, rgb(192 33 42 / 0.38), transparent 72%),
@@ -77,13 +85,63 @@
   --title-mask: none;
 
   --grain-opacity: 0;
+
+  /* Effects. The yellow band and blue streaks are animated layers, see "Landing effects" below */
+  --name-enter: enter-slide 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  --name-hover-anim: none;
+  --name-hover-shadow: 4px 4px 0 #f7d014;
+  --reveal-from: translateY(3rem);
+  --enter-name: enter-slide;
+  --section-from: translateY(1.25rem);
   --page-glow: radial-gradient(46rem 28rem at 92% -8%, rgb(31 79 216 / 0.12), transparent 70%);
-  /* The yellow diagonal from the poster, over faint blue streaks and corner glows */
+  /* Corner glows; the yellow diagonal and blue streaks are layered on top by the effects */
   --stage:
-    linear-gradient(135deg, transparent 0 57%, rgb(247 208 20 / 0.55) 57% 63%, transparent 63%),
-    repeating-linear-gradient(120deg, transparent 0 18px, rgb(31 79 216 / 0.07) 18px 20px),
     radial-gradient(55% 60% at 94% 12%, rgb(31 79 216 / 0.2), transparent 72%),
     radial-gradient(40% 45% at 4% 6%, rgb(180 56 10 / 0.14), transparent 72%),
+    var(--background);
+}
+
+/* Dawn: a violet-black stage with a magenta diagonal and pink speed lines */
+:root[data-theme="dawn"] {
+  color-scheme: dark;
+  --background: #100c15;
+  --foreground: #f3eef6;
+  --surface: #1a1322;
+  --muted: #b7aac2;
+  --line: #3a2848;
+  --accent: #c01f68;
+  --accent-hover: #d02574;
+  --accent-border: #ff6fae;
+  --accent-foreground: #fff7fb;
+  --title: #ee3f8f;
+  --caption: #b896ff;
+  --dot-glow: rgb(238 63 143 / 0.55);
+
+  /* The poster uses the same wide lettering as Nox, so the fonts and sizes are shared */
+  --theme-display: var(--font-michroma), "Arial Black", sans-serif;
+  --theme-body: var(--font-exo-2), ui-sans-serif, system-ui, sans-serif;
+  --theme-caption: var(--font-exo-2), ui-sans-serif, system-ui, sans-serif;
+
+  --heading-tracking: 0.02em;
+  --title-leading: 1.05;
+  --title-size: clamp(2.75rem, 9vw, 6.5rem);
+  --name-size: clamp(2rem, 6.5vw, 3.5rem);
+  --h2-size: clamp(1.125rem, 4.2vw, 1.5rem);
+  --title-mask: none;
+
+  --grain-opacity: 0;
+
+  /* Effects. The pink band and speed lines are animated layers, see "Landing effects" below */
+  --name-enter: enter-skew 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  --name-hover-anim: none;
+  --name-hover-shadow: 4px 4px 0 #6d2fd0;
+  --reveal-from: translateY(5rem) skewY(2deg);
+  --enter-name: enter-skew;
+  --section-from: translateY(1.5rem) skewY(1.5deg);
+  --page-glow: radial-gradient(48rem 30rem at 92% -6%, rgb(112 46 214 / 0.22), transparent 70%);
+  --stage:
+    radial-gradient(55% 60% at 88% 70%, rgb(112 46 214 / 0.3), transparent 72%),
+    radial-gradient(45% 50% at 6% 10%, rgb(192 31 104 / 0.3), transparent 72%),
     var(--background);
 }
 
@@ -144,7 +202,7 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -10%; /* oversize, so the shimmer on the landing screen never shows an edge */
   z-index: 60;
   pointer-events: none;
   opacity: var(--grain-opacity);
@@ -174,7 +232,7 @@ body::before {
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(8rem);
+    transform: var(--reveal-from, translateY(8rem));
   }
   to {
     opacity: 1;
@@ -227,5 +285,313 @@ body::before {
   .word-in,
   .word-out {
     animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LANDING EFFECTS
+   Two animated layers sit behind the landing content (.stage::before and
+   ::after). Each theme styles them in its own block below; a theme that
+   doesn't leaves them empty. The ambient loops only move transform and
+   opacity, which is cheap for the browser.
+   --------------------------------------------------------------------------- */
+.stage::before,
+.stage::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Zeztz: the red light behind the helmet breathes, a trace of green answers it,
+   and the film grain shimmers */
+:root[data-theme="zeztz"] .stage::before {
+  inset: 0;
+  background: radial-gradient(55% 55% at 82% 28%, rgb(229 52 59 / 0.45), transparent 70%);
+  transform-origin: 82% 28%;
+  opacity: 0.5;
+  animation: breathe 7s ease-in-out infinite;
+}
+
+:root[data-theme="zeztz"] .stage::after {
+  inset: 0;
+  background: radial-gradient(36% 42% at 96% 80%, rgb(70 199 150 / 0.22), transparent 70%);
+  transform-origin: 96% 80%;
+  opacity: 0.5;
+  animation: breathe 9s ease-in-out -4s infinite;
+}
+
+:root[data-theme="zeztz"] body::before {
+  animation: grain-shift 800ms steps(1, end) infinite;
+}
+
+/* Nox: the yellow diagonal slides in and stays, the blue streaks drift along it */
+:root[data-theme="nox"] .stage::before {
+  top: -50%;
+  height: 200%;
+  left: 61.5vw;
+  width: 9vw;
+  min-width: 3rem;
+  background: rgb(247 208 20 / 0.55);
+  transform: rotate(40deg);
+  animation: band-in-left 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:root[data-theme="nox"] .stage::after {
+  inset: -20%;
+  background: repeating-linear-gradient(120deg, transparent 0 18px, rgb(31 79 216 / 0.07) 18px 20px);
+  /* One full stripe period (20px along 120deg) per loop, so it never visibly restarts */
+  animation: drift-nox 3s linear infinite;
+}
+
+/* Dawn: the pink band slashes in from the right and then pulses slowly,
+   the speed lines run along the diagonal */
+:root[data-theme="dawn"] .stage::before {
+  top: -50%;
+  height: 200%;
+  left: 45vw;
+  width: 15vw;
+  min-width: 3rem;
+  background: rgb(192 31 104 / 0.34);
+  transform: rotate(25deg);
+  animation:
+    band-in-right 900ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    band-pulse 6s ease-in-out 1s infinite;
+}
+
+:root[data-theme="dawn"] .stage::after {
+  inset: -20%;
+  background: repeating-linear-gradient(115deg, transparent 0 12px, rgb(238 63 143 / 0.1) 12px 14px);
+  /* One full stripe period (14px along 115deg) per loop */
+  animation: drift-dawn 1.4s linear infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -2%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+@keyframes band-in-left {
+  from { transform: translateX(-120vw) rotate(40deg); }
+}
+
+@keyframes band-in-right {
+  from { transform: translateX(120vw) rotate(25deg); }
+}
+
+@keyframes band-pulse {
+  0%,
+  100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes drift-nox {
+  to { transform: translate(17.32px, 10px); }
+}
+
+@keyframes drift-dawn {
+  to { transform: translate(12.69px, 5.92px); }
+}
+
+/* ---------------------------------------------------------------------------
+   TEXT EFFECTS
+   The landing name arrives line by line in each theme's own way, and the name
+   reacts to the pointer (landing and profile).
+   --------------------------------------------------------------------------- */
+.poster-title > span {
+  animation: var(--name-enter, none) both;
+}
+
+.poster-title > span:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.poster-title > span:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.poster-title,
+.name-title {
+  transition: text-shadow 220ms ease-out;
+}
+
+@media (hover: hover) {
+  .poster-title:hover,
+  .name-title:hover {
+    text-shadow: var(--name-hover-shadow, none);
+    animation: var(--name-hover-anim, none);
+  }
+}
+
+/* Zeztz: neon flicker with a red and green signal split */
+@keyframes enter-flicker {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  10% { opacity: 1; text-shadow: 4px 0 var(--caption), -4px 0 var(--accent-border); animation-timing-function: steps(1, end); }
+  18% { opacity: 0.15; text-shadow: none; animation-timing-function: steps(1, end); }
+  30% { opacity: 1; text-shadow: -3px 0 var(--caption), 3px 0 var(--accent-border); animation-timing-function: steps(1, end); }
+  42% { opacity: 0.5; text-shadow: none; animation-timing-function: steps(1, end); }
+  56% { opacity: 1; text-shadow: 2px 0 var(--caption); animation-timing-function: steps(1, end); }
+  70%,
+  100% { opacity: 1; text-shadow: none; }
+}
+
+@keyframes glitch-hover {
+  0% { transform: none; text-shadow: none; }
+  15% { transform: translateX(-3px); text-shadow: 4px 0 var(--caption), -4px 0 var(--accent-border); }
+  30% { transform: translateX(3px); text-shadow: -4px 0 var(--caption), 4px 0 var(--accent-border); }
+  45% { transform: translateX(-1px); text-shadow: 2px 0 var(--caption); }
+  60%,
+  100% { transform: none; text-shadow: none; }
+}
+
+/* Nox: each line is wiped in from the left */
+@keyframes enter-slide {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-2rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* Dawn: each line slashes in along the diagonal */
+@keyframes enter-skew {
+  from {
+    opacity: 0;
+    transform: translateX(-4rem) skewX(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   PAGE EFFECTS
+   The same ideas behind the profile and about pages: fainter animated layers
+   fixed to the screen (the content scrolls over them), headings that arrive as
+   they scroll into view, and sections that rise into place. The layers are
+   the root element's own ::before and ::after, and they wait, paused, while
+   the landing screen covers them, so they begin as the profile appears.
+   Scroll-linked reveals need a recent Chrome, Edge or Safari; elsewhere the
+   headings and sections simply stay put.
+   --------------------------------------------------------------------------- */
+:root::before,
+:root::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+:root[data-theme="zeztz"]::before {
+  inset: 0;
+  background: radial-gradient(50% 45% at 92% 0%, rgb(229 52 59 / 0.26), transparent 70%);
+  transform-origin: 92% 0%;
+  opacity: 0.5;
+  animation: breathe 8s ease-in-out infinite;
+}
+
+:root[data-theme="zeztz"]::after {
+  inset: 0;
+  background: radial-gradient(32% 36% at 0% 100%, rgb(70 199 150 / 0.1), transparent 70%);
+  transform-origin: 0% 100%;
+  opacity: 0.5;
+  animation: breathe 11s ease-in-out -5s infinite;
+}
+
+:root[data-theme="nox"]::before {
+  top: -50%;
+  height: 200%;
+  left: 82vw;
+  width: 7vw;
+  min-width: 2rem;
+  background: rgb(247 208 20 / 0.35);
+  transform: rotate(40deg);
+  animation: band-in-left 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:root[data-theme="nox"]::after {
+  inset: -20%;
+  background: repeating-linear-gradient(120deg, transparent 0 18px, rgb(31 79 216 / 0.05) 18px 20px);
+  animation: drift-nox 3s linear infinite;
+}
+
+:root[data-theme="dawn"]::before {
+  top: -50%;
+  height: 200%;
+  left: 80vw;
+  width: 9vw;
+  min-width: 2rem;
+  background: rgb(192 31 104 / 0.22);
+  transform: rotate(25deg);
+  animation:
+    band-in-right 900ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    band-pulse 6s ease-in-out 1s infinite;
+}
+
+:root[data-theme="dawn"]::after {
+  inset: -20%;
+  background: repeating-linear-gradient(115deg, transparent 0 12px, rgb(238 63 143 / 0.06) 12px 14px);
+  animation: drift-dawn 1.4s linear infinite;
+}
+
+/* Hold the page layers until the landing screen has gone */
+:root:has([data-landing="active"])::before,
+:root:has([data-landing="active"])::after {
+  animation-play-state: paused;
+}
+
+@keyframes section-in {
+  from {
+    opacity: 0;
+    transform: var(--section-from, translateY(2rem));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  h2 {
+    animation: var(--enter-name, none) linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+
+  section[aria-labelledby] > :not(h2) {
+    animation: section-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+/* Anyone who asks for less motion gets the resting looks, with nothing moving */
+@media (prefers-reduced-motion: reduce) {
+  .stage::before,
+  .stage::after,
+  :root::before,
+  :root::after,
+  h2,
+  section[aria-labelledby] > :not(h2),
+  .poster-title > span,
+  .poster-title:hover,
+  .name-title:hover,
+  body::before {
+    animation: none !important;
   }
 }

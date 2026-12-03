@@ -2,21 +2,21 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  applyTheme,
   defaultTheme,
   readTheme,
   subscribeToTheme,
+  switchTheme,
   syncBrowserColor,
   themes,
+  wipe,
 } from "./themes";
 
 // Add a page to the menu by adding a line here
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About me" },
-  { href: "/files/resume/Resume.pdf", label: "My Resume" },
 ];
 
 const bar =
@@ -25,6 +25,7 @@ const bar =
 export default function SiteMenu() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -33,6 +34,25 @@ export default function SiteMenu() {
   useEffect(() => {
     syncBrowserColor(theme);
   }, [theme]);
+
+  // Page changes play the same wipe as theme changes. It waits behind the wipe until
+  // the new page has arrived (the path changes), or 1.5s at most.
+  const arrived = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    arrived.current?.();
+    arrived.current = null;
+  }, [pathname]);
+
+  function goTo(href: string) {
+    return wipe(
+      () =>
+        new Promise<void>((resolve) => {
+          arrived.current = resolve;
+          router.push(href);
+          window.setTimeout(resolve, 1500);
+        }),
+    );
+  }
 
   // While open: close on outside click and on Escape (focus returns to the button)
   useEffect(() => {
@@ -99,7 +119,19 @@ export default function SiteMenu() {
               <li key={href}>
                 <Link
                   href={href}
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => {
+                    setOpen(false);
+                    const plainClick =
+                      event.button === 0 &&
+                      !event.metaKey &&
+                      !event.ctrlKey &&
+                      !event.shiftKey &&
+                      !event.altKey;
+                    // New-tab clicks and the page you're already on keep the normal link behavior
+                    if (!plainClick || current) return;
+                    event.preventDefault();
+                    void goTo(href);
+                  }}
                   aria-current={current ? "page" : undefined}
                   className={`block rounded-lg px-4 py-2.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
                     current
@@ -125,7 +157,7 @@ export default function SiteMenu() {
                 <button
                   type="button"
                   aria-pressed={theme === id}
-                  onClick={() => applyTheme(id)}
+                  onClick={() => switchTheme(id)}
                   className={`flex w-full items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-left font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
                     theme === id
                       ? "border-accent-border"
