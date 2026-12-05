@@ -30,7 +30,8 @@
 
   --theme-display: var(--font-anton), Impact, "Arial Narrow Bold", sans-serif;
   --theme-body: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
-  --theme-caption: var(--font-courier-prime), "Courier New", ui-monospace, monospace;
+  --theme-caption:
+    var(--font-courier-prime), "Courier New", ui-monospace, monospace;
 
   --heading-tracking: 0.025em;
   --title-leading: 0.92;
@@ -49,10 +50,19 @@
   --reveal-from: translateY(8rem);
   --enter-name: enter-flicker; /* headings on the pages arrive like the landing name */
   --section-from: translateY(2rem);
-  --page-glow: radial-gradient(48rem 30rem at 92% -6%, rgb(192 33 42 / 0.2), transparent 70%);
+  --page-glow: radial-gradient(
+    48rem 30rem at 92% -6%,
+    rgb(192 33 42 / 0.2),
+    transparent 70%
+  );
   --stage:
+    radial-gradient(125% 100% at 50% 42%, transparent 55%, rgb(0 0 0 / 0.6)),
     radial-gradient(60% 55% at 82% 28%, rgb(192 33 42 / 0.38), transparent 72%),
-    radial-gradient(34% 40% at 96% 78%, rgb(70 199 150 / 0.14), transparent 70%),
+    radial-gradient(
+      34% 40% at 96% 78%,
+      rgb(70 199 150 / 0.14),
+      transparent 70%
+    ),
     var(--background);
 }
 
@@ -93,7 +103,11 @@
   --reveal-from: translateY(3rem);
   --enter-name: enter-slide;
   --section-from: translateY(1.25rem);
-  --page-glow: radial-gradient(46rem 28rem at 92% -8%, rgb(31 79 216 / 0.12), transparent 70%);
+  --page-glow: radial-gradient(
+    46rem 28rem at 92% -8%,
+    rgb(31 79 216 / 0.12),
+    transparent 70%
+  );
   /* Corner glows; the yellow diagonal and blue streaks are layered on top by the effects */
   --stage:
     radial-gradient(55% 60% at 94% 12%, rgb(31 79 216 / 0.2), transparent 72%),
@@ -138,7 +152,11 @@
   --reveal-from: translateY(5rem) skewY(2deg);
   --enter-name: enter-skew;
   --section-from: translateY(1.5rem) skewY(1.5deg);
-  --page-glow: radial-gradient(48rem 30rem at 92% -6%, rgb(112 46 214 / 0.22), transparent 70%);
+  --page-glow: radial-gradient(
+    48rem 30rem at 92% -6%,
+    rgb(112 46 214 / 0.22),
+    transparent 70%
+  );
   --stage:
     radial-gradient(55% 60% at 88% 70%, rgb(112 46 214 / 0.3), transparent 72%),
     radial-gradient(45% 50% at 6% 10%, rgb(192 31 104 / 0.3), transparent 72%),
@@ -192,7 +210,9 @@ html {
 }
 
 body {
-  background: var(--page-glow) no-repeat, var(--background);
+  background:
+    var(--page-glow) no-repeat,
+    var(--background);
   color: var(--foreground);
   font-family: var(--theme-body);
 }
@@ -307,7 +327,11 @@ body::before {
    and the film grain shimmers */
 :root[data-theme="zeztz"] .stage::before {
   inset: 0;
-  background: radial-gradient(55% 55% at 82% 28%, rgb(229 52 59 / 0.45), transparent 70%);
+  background: radial-gradient(
+    55% 55% at 82% 28%,
+    rgb(229 52 59 / 0.45),
+    transparent 70%
+  );
   transform-origin: 82% 28%;
   opacity: 0.5;
   animation: breathe 7s ease-in-out infinite;
@@ -315,7 +339,11 @@ body::before {
 
 :root[data-theme="zeztz"] .stage::after {
   inset: 0;
-  background: radial-gradient(36% 42% at 96% 80%, rgb(70 199 150 / 0.22), transparent 70%);
+  background: radial-gradient(
+    36% 42% at 96% 80%,
+    rgb(70 199 150 / 0.22),
+    transparent 70%
+  );
   transform-origin: 96% 80%;
   opacity: 0.5;
   animation: breathe 9s ease-in-out -4s infinite;
@@ -323,6 +351,76 @@ body::before {
 
 :root[data-theme="zeztz"] body::before {
   animation: grain-shift 800ms steps(1, end) infinite;
+}
+
+/* Zeztz: embers drift up the whole site, landing screen included. One oversized
+   layer of soft dots; it rises by 600px, which is one full period of its largest
+   tile, so the loop never visibly restarts. Only transform and opacity move. */
+:root[data-theme="zeztz"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 -600px 0; /* 600px taller than the screen, so nothing runs out as it rises */
+  z-index: 55; /* over the landing screen (z-50), under the film grain (z-60) */
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      circle at 110px 430px,
+      rgb(229 52 59 / 0.95) 0 2px,
+      rgb(229 52 59 / 0.28) 3px,
+      transparent 9px
+    ),
+    radial-gradient(
+      circle at 430px 120px,
+      rgb(70 199 150 / 0.8) 0 1.5px,
+      rgb(70 199 150 / 0.2) 3px,
+      transparent 8px
+    ),
+    radial-gradient(
+      circle at 60px 80px,
+      rgb(240 87 93 / 0.8) 0 1.5px,
+      transparent 5px
+    ),
+    radial-gradient(
+      circle at 220px 210px,
+      rgb(229 52 59 / 0.7) 0 1px,
+      transparent 4px
+    ),
+    radial-gradient(
+      circle at 40px 150px,
+      rgb(255 190 190 / 0.6) 0 1px,
+      transparent 2.5px
+    ),
+    radial-gradient(
+      circle at 150px 40px,
+      rgb(70 199 150 / 0.55) 0 1px,
+      transparent 2.5px
+    );
+  background-size:
+    600px 600px,
+    600px 600px,
+    300px 300px,
+    300px 300px,
+    200px 200px,
+    200px 200px;
+  opacity: 0.7;
+  animation:
+    ember-rise 48s linear infinite,
+    ember-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes ember-rise {
+  to {
+    transform: translateY(-600px);
+  }
+}
+
+@keyframes ember-glow {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.9;
+  }
 }
 
 /* Nox: the yellow diagonal slides in and stays, the blue streaks drift along it */
@@ -339,7 +437,11 @@ body::before {
 
 :root[data-theme="nox"] .stage::after {
   inset: -20%;
-  background: repeating-linear-gradient(120deg, transparent 0 18px, rgb(31 79 216 / 0.07) 18px 20px);
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 18px,
+    rgb(31 79 216 / 0.07) 18px 20px
+  );
   /* One full stripe period (20px along 120deg) per loop, so it never visibly restarts */
   animation: drift-nox 3s linear infinite;
 }
@@ -361,7 +463,11 @@ body::before {
 
 :root[data-theme="dawn"] .stage::after {
   inset: -20%;
-  background: repeating-linear-gradient(115deg, transparent 0 12px, rgb(238 63 143 / 0.1) 12px 14px);
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 12px,
+    rgb(238 63 143 / 0.1) 12px 14px
+  );
   /* One full stripe period (14px along 115deg) per loop */
   animation: drift-dawn 1.4s linear infinite;
 }
@@ -379,33 +485,55 @@ body::before {
 }
 
 @keyframes grain-shift {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -2%); }
-  80% { transform: translate(3%, 3%); }
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -2%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
 }
 
 @keyframes band-in-left {
-  from { transform: translateX(-120vw) rotate(40deg); }
+  from {
+    transform: translateX(-120vw) rotate(40deg);
+  }
 }
 
 @keyframes band-in-right {
-  from { transform: translateX(120vw) rotate(25deg); }
+  from {
+    transform: translateX(120vw) rotate(25deg);
+  }
 }
 
 @keyframes band-pulse {
   0%,
-  100% { opacity: 0.65; }
-  50% { opacity: 1; }
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes drift-nox {
-  to { transform: translate(17.32px, 10px); }
+  to {
+    transform: translate(17.32px, 10px);
+  }
 }
 
 @keyframes drift-dawn {
-  to { transform: translate(12.69px, 5.92px); }
+  to {
+    transform: translate(12.69px, 5.92px);
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -440,23 +568,72 @@ body::before {
 
 /* Zeztz: neon flicker with a red and green signal split */
 @keyframes enter-flicker {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10% { opacity: 1; text-shadow: 4px 0 var(--caption), -4px 0 var(--accent-border); animation-timing-function: steps(1, end); }
-  18% { opacity: 0.15; text-shadow: none; animation-timing-function: steps(1, end); }
-  30% { opacity: 1; text-shadow: -3px 0 var(--caption), 3px 0 var(--accent-border); animation-timing-function: steps(1, end); }
-  42% { opacity: 0.5; text-shadow: none; animation-timing-function: steps(1, end); }
-  56% { opacity: 1; text-shadow: 2px 0 var(--caption); animation-timing-function: steps(1, end); }
+  0% {
+    opacity: 0;
+    animation-timing-function: steps(1, end);
+  }
+  10% {
+    opacity: 1;
+    text-shadow:
+      4px 0 var(--caption),
+      -4px 0 var(--accent-border);
+    animation-timing-function: steps(1, end);
+  }
+  18% {
+    opacity: 0.15;
+    text-shadow: none;
+    animation-timing-function: steps(1, end);
+  }
+  30% {
+    opacity: 1;
+    text-shadow:
+      -3px 0 var(--caption),
+      3px 0 var(--accent-border);
+    animation-timing-function: steps(1, end);
+  }
+  42% {
+    opacity: 0.5;
+    text-shadow: none;
+    animation-timing-function: steps(1, end);
+  }
+  56% {
+    opacity: 1;
+    text-shadow: 2px 0 var(--caption);
+    animation-timing-function: steps(1, end);
+  }
   70%,
-  100% { opacity: 1; text-shadow: none; }
+  100% {
+    opacity: 1;
+    text-shadow: none;
+  }
 }
 
 @keyframes glitch-hover {
-  0% { transform: none; text-shadow: none; }
-  15% { transform: translateX(-3px); text-shadow: 4px 0 var(--caption), -4px 0 var(--accent-border); }
-  30% { transform: translateX(3px); text-shadow: -4px 0 var(--caption), 4px 0 var(--accent-border); }
-  45% { transform: translateX(-1px); text-shadow: 2px 0 var(--caption); }
+  0% {
+    transform: none;
+    text-shadow: none;
+  }
+  15% {
+    transform: translateX(-3px);
+    text-shadow:
+      4px 0 var(--caption),
+      -4px 0 var(--accent-border);
+  }
+  30% {
+    transform: translateX(3px);
+    text-shadow:
+      -4px 0 var(--caption),
+      4px 0 var(--accent-border);
+  }
+  45% {
+    transform: translateX(-1px);
+    text-shadow: 2px 0 var(--caption);
+  }
   60%,
-  100% { transform: none; text-shadow: none; }
+  100% {
+    transform: none;
+    text-shadow: none;
+  }
 }
 
 /* Nox: each line is wiped in from the left */
@@ -503,7 +680,11 @@ body::before {
 
 :root[data-theme="zeztz"]::before {
   inset: 0;
-  background: radial-gradient(50% 45% at 92% 0%, rgb(229 52 59 / 0.26), transparent 70%);
+  background: radial-gradient(
+    50% 45% at 92% 0%,
+    rgb(229 52 59 / 0.26),
+    transparent 70%
+  );
   transform-origin: 92% 0%;
   opacity: 0.5;
   animation: breathe 8s ease-in-out infinite;
@@ -511,7 +692,11 @@ body::before {
 
 :root[data-theme="zeztz"]::after {
   inset: 0;
-  background: radial-gradient(32% 36% at 0% 100%, rgb(70 199 150 / 0.1), transparent 70%);
+  background: radial-gradient(
+    32% 36% at 0% 100%,
+    rgb(70 199 150 / 0.1),
+    transparent 70%
+  );
   transform-origin: 0% 100%;
   opacity: 0.5;
   animation: breathe 11s ease-in-out -5s infinite;
@@ -530,7 +715,11 @@ body::before {
 
 :root[data-theme="nox"]::after {
   inset: -20%;
-  background: repeating-linear-gradient(120deg, transparent 0 18px, rgb(31 79 216 / 0.05) 18px 20px);
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 18px,
+    rgb(31 79 216 / 0.05) 18px 20px
+  );
   animation: drift-nox 3s linear infinite;
 }
 
@@ -549,7 +738,11 @@ body::before {
 
 :root[data-theme="dawn"]::after {
   inset: -20%;
-  background: repeating-linear-gradient(115deg, transparent 0 12px, rgb(238 63 143 / 0.06) 12px 14px);
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 12px,
+    rgb(238 63 143 / 0.06) 12px 14px
+  );
   animation: drift-dawn 1.4s linear infinite;
 }
 
@@ -591,7 +784,8 @@ body::before {
   .poster-title > span,
   .poster-title:hover,
   .name-title:hover,
-  body::before {
+  body::before,
+  body::after {
     animation: none !important;
   }
 }

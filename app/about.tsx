@@ -38,6 +38,31 @@ const gallery: Photo[] = [
   { src: "/files/images/902438833_1633501148156002_6332848487227483995_n.jpg", alt: "Photo 4" },
 ];
 
+const favoriteGames = [
+  "Geometry Dash",
+  "Roblox",
+  "Minecraft",
+  "Tekken (specifically Tekken 6, Tag Tournament 2, and Tekken 8)",
+  "Need For Speed games",
+  "Fate: Unlimited Codes",
+  "Uma Musume: Pretty Derby",
+];
+
+const favoriteShows = [
+  "Detective Conan",
+  "Kamen Rider (themed after this site is Kamen Rider Zeztz)",
+  "So many anime shows that I can't list them all",
+];
+
+const favoriteArtists = [
+  "Dara (Bulgarian singer, most listened to artist on Spotify 2026)",
+  "Tyler, The Creator",
+  "JJ (Austrian-Filipino singer)",
+  "Camellia (Japanese EDM producer)",
+  "Creo (Austrian EDM producer)",
+  "Sissal (Faroese-Danish singer, most listened to artist on Spotify 2025)",
+];
+
 function PhotoFrame({
   src,
   alt,
@@ -108,39 +133,67 @@ function AboutItem({
   );
 }
 
-export default function About() {
+function FavoritesList({ title, items }: { title: string; items: string[] }) {
   return (
-    <section aria-labelledby="about" className="mt-14">
-      <h2 id="about">
-        About Me
-      </h2>
-
-      {/* Photo on the left, details on the right; stacks on small screens */}
-      <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start md:gap-10">
-        <PhotoFrame
-          {...portrait}
-          sizes="(min-width: 768px) 20rem, 20rem"
-          className="mx-auto aspect-4/5 w-full max-w-xs md:max-w-none"
-        />
-        <div>
-          {about.map((item) => (
-            <AboutItem key={item.name} {...item} />
-          ))}
-        </div>
-      </div>
-
-      {/* Four more photos along the bottom */}
-      <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {gallery.map((photo) => (
-          <li key={photo.alt}>
-            <PhotoFrame
-              {...photo}
-              sizes="(min-width: 640px) 12rem, 50vw"
-              className="aspect-square"
-            />
-          </li>
+    <div>
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <ul className="mt-3 list-disc space-y-1 pl-6 marker:text-accent-border">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
         ))}
       </ul>
-    </section>
+    </div>
+  );
+}
+export default function About() {
+  return (
+    <>
+      <section aria-labelledby="about" className="mt-14">
+        <h2 id="about">About Me</h2>
+
+        {/* Photo on the left, details on the right; stacks on small screens */}
+        <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start md:gap-10">
+          <PhotoFrame
+            {...portrait}
+            sizes="(min-width: 768px) 20rem, 20rem"
+            className="mx-auto aspect-4/5 w-full max-w-xs md:max-w-none"
+          />
+          <div>
+            {about.map((item) => (
+              <AboutItem key={item.name} {...item} />
+            ))}
+          </div>
+        </div>
+
+        {/* Four more photos along the bottom */}
+        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {gallery.map((photo) => (
+            <li key={photo.alt}>
+              <PhotoFrame
+                {...photo}
+                sizes="(min-width: 640px) 12rem, 50vw"
+                className="aspect-square"
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="more-about" className="mt-14">
+        <h2 id="more-about">More about me:</h2>
+
+        <div className="mt-6 flex flex-col gap-8">
+          <FavoritesList title="My Favorite Games:" items={favoriteGames} />
+          <FavoritesList
+            title="My Favorite Shows (not everything is listed):"
+            items={favoriteShows}
+          />
+          <FavoritesList
+            title="My Favorite Artists (not everything is listed):"
+            items={favoriteArtists}
+          />
+        </div>
+      </section>
+    </>
   );
 }
